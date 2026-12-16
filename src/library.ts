@@ -3,7 +3,7 @@
 // import type { BookId } from "./types";
 
 import { Book } from "./book.js";
-import { BookId } from "./types.js";
+import type { BookId } from "./types.js";
 
 export class Library {
   private readonly books: Map<BookId, Book> = new Map();
