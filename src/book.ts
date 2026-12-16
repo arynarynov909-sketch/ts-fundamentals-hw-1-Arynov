@@ -1,7 +1,7 @@
 // TODO: імпортуй потрібні типи з ./types
 // import type { BookId, Genre, LoanStatus } from "./types";
 
-import { BookId, Genre, LoanStatus } from "./types.js";
+import type { BookId, BookOptions, Genre, LoanStatus } from "./types.js";
 
 export class Book {
   public readonly id: BookId;
@@ -13,18 +13,12 @@ export class Book {
   private status: LoanStatus = "available";
   private borrowedBy: string | null = null;
 
-  constructor(
-    id: BookId,
-    title: string,
-    author: string,
-    year: number,
-    genre: Genre
-  ) {
-    this.id = id;
-    this.title = title;
-    this.author = author;
-    this.year = year;
-    this.genre = genre;
+  constructor(opts: BookOptions) {
+    this.id = opts.id ?? crypto.randomUUID();
+    this.title = opts.title;
+    this.author = opts.author ?? "Unknown";
+    this.year = opts.year ?? 0;
+    this.genre = opts.genre ?? "fiction";
   }
 
   public getStatus(): LoanStatus {
