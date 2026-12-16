@@ -12,3 +12,11 @@ export type Genre =
   | "dystopian";
 
 export type LoanStatus = "available" | "borrowed";
+
+export interface BookOptions {
+  id?: BookId;
+  title: string;
+  author?: string;
+  year?: number;
+  genre?: Genre;
+}
