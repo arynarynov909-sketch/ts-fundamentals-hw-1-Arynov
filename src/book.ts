@@ -1,26 +1,60 @@
 // TODO: імпортуй потрібні типи з ./types
 // import type { BookId, Genre, LoanStatus } from "./types";
 
+import { BookId, Genre, LoanStatus } from "./types.js";
+
 export class Book {
-  // TODO: додай типи до властивостей
-  id;
-  title;
-  author;
-  year;
-  genre;
+  public readonly id: BookId;
+  public readonly title: string;
+  public readonly author: string;
+  public readonly year: number;
+  public readonly genre: Genre;
 
-  status;
-  borrowedBy;
+  private status: LoanStatus = "available";
+  private borrowedBy: string | null = null;
 
-  // TODO: реалізуй конструктор з параметром opts
-  constructor(opts) {}
+  constructor(
+    id: BookId,
+    title: string,
+    author: string,
+    year: number,
+    genre: Genre
+  ) {
+    this.id = id;
+    this.title = title;
+    this.author = author;
+    this.year = year;
+    this.genre = genre;
+  }
 
-  // TODO: методи відповідно до ТЗ
-  getStatus() {}
+  public getStatus(): LoanStatus {
+    return this.status;
+  }
 
-  markBorrowed(personName) {}
+  public markBorrowed(personName: string): void {
+    if (this.status === "borrowed" && this.borrowedBy !== null) {
+      throw new Error(`Already borrowed by ${this.borrowedBy}`);
+    }
 
-  markReturned() {}
+    this.status = "borrowed";
+    this.borrowedBy = personName;
+  }
 
-  getInfo() {}
+  public markReturned(): void {
+    if (this.status === "available") {
+      throw new Error("Already available");
+    }
+
+    this.status = "available";
+    this.borrowedBy = null;
+  }
+
+  public getInfo(): string {
+    const statusLabel =
+      this.status === "borrowed" && this.borrowedBy !== null
+        ? `[Borrowed by ${this.borrowedBy}]`
+        : "[Available]";
+
+    return `${this.title} — ${this.author} (${this.year}), ${this.genre} ${statusLabel}`;
+  }
 }
